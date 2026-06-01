@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Founder Energy Audit — Kings Leadership Consultancy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C4973A;
+    --gold-light: #E8C472;
+    --gold-pale: #FAF3E4;
+    --dark: #111009;
+    --dark-mid: #1E1B12;
+    --warm-gray: #6B6355;
+    --border: rgba(196,151,58,0.25);
+    --border-light: rgba(196,151,58,0.12);
+    --text: #1E1B12;
+    --text-mid: #4A4235;
+    --text-muted: #8A7E6B;
+    --bg: #FDFAF4;
+    --bg-warm: #F7F2E6;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .app {
+    width: 100%;
+    max-width: 680px;
+    padding: 0 24px 80px;
+  }
+
+  /* TOP BAR */
+  .topbar {
+    width: 100%;
+    max-width: 680px;
+    padding: 32px 24px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 48px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-icon {
+    width: 28px;
+    height: 28px;
+  }
+  .brand-name {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--text-mid);
+    text-transform: uppercase;
+  }
+  .progress-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .progress-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+  .progress-track {
+    width: 80px;
+    height: 2px;
+    background: var(--border-light);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 2px;
+    transition: width 0.5s ease;
+  }
+
+  /* SCREENS */
+  .screen { display: none; animation: fadeIn 0.4s ease; }
+  .screen.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* INTRO */
+  .intro-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+  .intro-heading {
+    font-family: var(--serif);
+    font-size: 52px;
+    font-weight: 400;
+    line-height: 1.08;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .intro-heading em { font-style: italic; color: var(--gold); }
+  .intro-subhead {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--text-mid);
+    line-height: 1.5;
+    margin-bottom: 32px;
+    font-style: italic;
+  }
+  .intro-divider {
+    width: 48px;
+    height: 1px;
+    background: var(--gold);
+    margin-bottom: 28px;
+  }
+  .intro-body {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--text-mid);
+    margin-bottom: 48px;
+    max-width: 520px;
+    font-weight: 300;
+  }
+  .intro-meta {
+    display: flex;
+    gap: 32px;
+    margin-bottom: 48px;
+  }
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .meta-val {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .meta-lab {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+  }
+
+  /* BUTTONS */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--dark);
+    color: #F7F2E6;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    padding: 16px 32px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: #2A2519; }
+  .btn-primary .arrow { transition: transform 0.2s; }
+  .btn-primary:hover .arrow { transform: translateX(4px); }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 400;
+    padding: 12px 0;
+    border: none;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--text); }
+
+  /* SECTION HEADER */
+  .section-number {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: 38px;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 36px;
+    line-height: 1.1;
+  }
+
+  /* QUESTIONS */
+  .questions { display: flex; flex-direction: column; gap: 0; }
+  .question-row {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .question-row:first-child { border-top: 1px solid var(--border-light); }
+  .question-text {
+    font-size: 15px;
+    color: var(--text);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+  .rating-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .rating-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+  }
+  .rating-label-text {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 300;
+    letter-spacing: 0.04em;
+  }
+  .rating-btn {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--border);
+    background: transparent;
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--text-mid);
+    cursor: pointer;
+    transition: all 0.15s;
+    flex-shrink: 0;
+  }
+  .rating-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .rating-btn.selected {
+    background: var(--dark);
+    border-color: var(--dark);
+    color: #F7F2E6;
+    font-weight: 500;
+  }
+
+  /* NAV */
+  .nav-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 40px;
+  }
+  .q-count {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+  .q-count strong { color: var(--text); font-weight: 500; }
+
+  /* RESULTS */
+  .results-top {
+    padding: 48px 0 40px;
+    border-bottom: 1px solid var(--border-light);
+    margin-bottom: 40px;
+  }
+  .score-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 24px;
+  }
+  .score-display {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    margin-bottom: 16px;
+  }
+  .score-number {
+    font-family: var(--serif);
+    font-size: 96px;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--text);
+  }
+  .score-denom {
+    font-family: var(--serif);
+    font-size: 36px;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+  .score-tier {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 6px 14px;
+    margin-bottom: 24px;
+  }
+  .tier-critical { background: #FAE7E7; color: #8B1A1A; }
+  .tier-strained { background: #FDF3E3; color: #7A4E0F; }
+  .tier-stable { background: #EAF3DE; color: #2D5A0E; }
+  .tier-high { background: #E4EDF7; color: #1B3F6B; }
+
+  .score-description {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--text-mid);
+    line-height: 1.5;
+    max-width: 480px;
+    margin-bottom: 12px;
+  }
+
+  /* BREAKDOWN */
+  .breakdown-title {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-bottom: 24px;
+  }
+  .breakdown-grid { display: flex; flex-direction: column; gap: 16px; margin-bottom: 48px; }
+  .breakdown-row { display: flex; flex-direction: column; gap: 8px; }
+  .breakdown-meta { display: flex; justify-content: space-between; align-items: baseline; }
+  .breakdown-name { font-size: 14px; color: var(--text); font-weight: 400; }
+  .breakdown-score { font-family: var(--serif); font-size: 18px; font-weight: 500; color: var(--text); }
+  .breakdown-bar-track { height: 3px; background: var(--border-light); width: 100%; }
+  .breakdown-bar-fill { height: 100%; background: var(--gold); transition: width 1s ease; }
+
+  /* SHIFT BOX */
+  .shift-box {
+    background: var(--dark);
+    padding: 36px 40px;
+    margin-bottom: 40px;
+  }
+  .shift-box-title {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 400;
+    color: #F7F2E6;
+    margin-bottom: 16px;
+    font-style: italic;
+  }
+  .shift-box-body {
+    font-size: 14px;
+    line-height: 1.75;
+    color: #C4B99A;
+    font-weight: 300;
+    margin-bottom: 28px;
+  }
+  .shift-box-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--gold);
+    color: var(--dark);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 14px 28px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .shift-box-cta:hover { background: var(--gold-light); }
+
+  .restart-row { text-align: center; padding-top: 16px; }
+  .restart-btn {
+    background: none;
+    border: none;
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--text-muted);
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.2s;
+  }
+  .restart-btn:hover { color: var(--text); }
+
+  @media (max-width: 500px) {
+    .intro-heading { font-size: 38px; }
+    .score-number { font-size: 72px; }
+    .shift-box { padding: 28px 24px; }
+    .rating-btn { width: 38px; height: 38px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <svg class="brand-icon" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="14,2 17,10 26,10 19,16 21,25 14,20 7,25 9,16 2,10 11,10" fill="none" stroke="#C4973A" stroke-width="1.2" stroke-linejoin="round"/>
+    </svg>
+    <span class="brand-name">Kings Leadership</span>
+  </div>
+  <div class="progress-area" id="progressArea" style="display:none">
+    <span class="progress-label" id="progressLabel">1 / 4</span>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+  </div>
+</div>
+
+<div class="app">
+
+  <!-- INTRO -->
+  <div class="screen active" id="screen-intro">
+    <p class="intro-eyebrow">Diagnostic Tool</p>
+    <h1 class="intro-heading">Founder<br><em>Energy</em><br>Audit</h1>
+    <p class="intro-subhead">You're not overwhelmed.<br>You're overextended in the wrong places.</p>
+    <div class="intro-divider"></div>
+    <p class="intro-body">A diagnostic to identify where your leadership energy is being drained — and how it's limiting performance, ownership, and scale. Rate each statement honestly. Accuracy creates clarity.</p>
+    <div class="intro-meta">
+      <div class="meta-item">
+        <span class="meta-val">20</span>
+        <span class="meta-lab">Statements</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-val">4</span>
+        <span class="meta-lab">Categories</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-val">5 min</span>
+        <span class="meta-lab">Estimated time</span>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="startAudit()">
+      Begin Audit <span class="arrow">→</span>
+    </button>
+  </div>
+
+  <!-- SECTION SCREENS (generated by JS) -->
+  <div class="screen" id="screen-section"></div>
+
+  <!-- RESULTS -->
+  <div class="screen" id="screen-results">
+    <div class="results-top">
+      <p class="score-eyebrow">Your Results</p>
+      <div class="score-display">
+        <span class="score-number" id="resultScore">—</span>
+        <span class="score-denom">/100</span>
+      </div>
+      <div class="score-tier" id="resultTier"></div>
+      <p class="score-description" id="resultDesc"></p>
+    </div>
+
+    <p class="breakdown-title">Score Breakdown</p>
+    <div class="breakdown-grid" id="breakdownGrid"></div>
+
+    <div class="shift-box">
+      <p class="shift-box-title">The Shift</p>
+      <p class="shift-box-body">You don't need better time management. You need better energy systems.<br><br>Most founders try to fix this with more effort. That fails. Real performance comes from removing dependency, rebuilding ownership, and leading with structured energy — not constant involvement.</p>
+      <a href="mailto:favouredjoze@gmail.com" class="shift-box-cta">Book a Conversation →</a>
+    </div>
+
+    <div class="restart-row">
+      <button class="restart-btn" onclick="restartAudit()">Start over</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const SECTIONS = [
+  {
+    title: "Decision Energy",
+    number: "01",
+    questions: [
+      "I make decisions my team could handle",
+      "I feel mentally drained at the end of most days",
+      "I revisit decisions due to lack of trust",
+      "My team depends on me too much",
+      "I struggle to switch off mentally"
+    ]
+  },
+  {
+    title: "Leadership Load",
+    number: "02",
+    questions: [
+      "If I step away, performance drops",
+      "I am too involved in operations",
+      "I carry more than my team",
+      "Delegation creates more work",
+      "I struggle to trust ownership"
+    ]
+  },
+  {
+    title: "Team Ownership",
+    number: "03",
+    questions: [
+      "My team solves problems independently",
+      "My team challenges ideas constructively",
+      "Accountability is consistent",
+      "I rarely chase execution",
+      "My team operates confidently"
+    ]
+  },
+  {
+    title: "Sustainability",
+    number: "04",
+    questions: [
+      "My pace is sustainable long-term",
+      "I have time to think strategically",
+      "I control my schedule",
+      "My energy is consistent",
+      "I am not close to burnout"
+    ]
+  }
+];
+
+let currentSection = 0;
+let answers = Array(4).fill(null).map(() => Array(5).fill(0));
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function startAudit() {
+  document.getElementById('progressArea').style.display = 'flex';
+  currentSection = 0;
+  renderSection();
+  showScreen('screen-section');
+  updateProgress();
+}
+
+function renderSection() {
+  const sec = SECTIONS[currentSection];
+  const answered = answers[currentSection].filter(v => v > 0).length;
+  const container = document.getElementById('screen-section');
+
+  let questionsHtml = sec.questions.map((q, qi) => {
+    const currentVal = answers[currentSection][qi];
+    let btns = '';
+    for (let i = 1; i <= 5; i++) {
+      btns += `<button class="rating-btn${currentVal === i ? ' selected' : ''}" onclick="rate(${qi}, ${i})">${i}</button>`;
+    }
+    return `
+      <div class="question-row" id="q-row-${qi}">
+        <p class="question-text">${q}</p>
+        <div>
+          <div class="rating-row">${btns}</div>
+          <div class="rating-labels">
+            <span class="rating-label-text">Strongly disagree</span>
+            <span class="rating-label-text">Strongly agree</span>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+
+  const allAnswered = answers[currentSection].every(v => v > 0);
+  const isLast = currentSection === SECTIONS.length - 1;
+  const btnLabel = isLast ? 'View My Results →' : 'Next Section →';
+
+  container.innerHTML = `
+    <p class="section-number">Section ${sec.number} of 04</p>
+    <h2 class="section-title">${sec.title}</h2>
+    <div class="questions">${questionsHtml}</div>
+    <div class="nav-row">
+      ${currentSection > 0 ? `<button class="btn-ghost" onclick="prevSection()">← Back</button>` : `<span></span>`}
+      <span class="q-count"><strong>${answered}</strong> / 5 answered</span>
+      <button class="btn-primary" onclick="nextSection()" ${allAnswered ? '' : 'disabled style="opacity:0.35;cursor:not-allowed"'}>
+        ${btnLabel} <span class="arrow"></span>
+      </button>
+    </div>`;
+}
+
+function rate(qi, val) {
+  answers[currentSection][qi] = val;
+  renderSection();
+}
+
+function updateProgress() {
+  const pct = ((currentSection) / SECTIONS.length) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `${currentSection + 1} / ${SECTIONS.length}`;
+}
+
+function nextSection() {
+  if (!answers[currentSection].every(v => v > 0)) return;
+  if (currentSection < SECTIONS.length - 1) {
+    currentSection++;
+    updateProgress();
+    renderSection();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    showResults();
+  }
+}
+
+function prevSection() {
+  if (currentSection > 0) {
+    currentSection--;
+    updateProgress();
+    renderSection();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function showResults() {
+  const sectionScores = answers.map(sec => sec.reduce((a, b) => a + b, 0));
+  const total = sectionScores.reduce((a, b) => a + b, 0);
+
+  document.getElementById('resultScore').textContent = total;
+
+  let tier, tierClass, desc;
+  if (total <= 40) {
+    tier = 'Critical';
+    tierClass = 'tier-critical';
+    desc = 'You are the system. Burnout is not a risk — it\'s a direction.';
+  } else if (total <= 70) {
+    tier = 'Strained';
+    tierClass = 'tier-strained';
+    desc = 'You\'re performing, but at a cost. Growth will expose the cracks.';
+  } else if (total <= 85) {
+    tier = 'Stable';
+    tierClass = 'tier-stable';
+    desc = 'Solid foundation, but not yet scalable.';
+  } else {
+    tier = 'High Performance';
+    tierClass = 'tier-high';
+    desc = 'Strong leadership system. Ready to scale intentionally.';
+  }
+
+  const tierEl = document.getElementById('resultTier');
+  tierEl.textContent = tier;
+  tierEl.className = 'score-tier ' + tierClass;
+  document.getElementById('resultDesc').textContent = desc;
+
+  const grid = document.getElementById('breakdownGrid');
+  grid.innerHTML = SECTIONS.map((sec, i) => {
+    const pct = Math.round((sectionScores[i] / 25) * 100);
+    return `
+      <div class="breakdown-row">
+        <div class="breakdown-meta">
+          <span class="breakdown-name">${sec.title}</span>
+          <span class="breakdown-score">${sectionScores[i]} <span style="font-size:13px;color:#8A7E6B;font-family:var(--sans)">/25</span></span>
+        </div>
+        <div class="breakdown-bar-track">
+          <div class="breakdown-bar-fill" style="width:0%" data-target="${pct}%"></div>
+        </div>
+      </div>`;
+  }).join('');
+
+  document.getElementById('progressFill').style.width = '100%';
+  document.getElementById('progressLabel').textContent = 'Complete';
+  showScreen('screen-results');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  setTimeout(() => {
+    document.querySelectorAll('.breakdown-bar-fill').forEach(bar => {
+      bar.style.width = bar.dataset.target;
+    });
+  }, 200);
+}
+
+function restartAudit() {
+  answers = Array(4).fill(null).map(() => Array(5).fill(0));
+  document.getElementById('progressArea').style.display = 'none';
+  showScreen('screen-intro');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
